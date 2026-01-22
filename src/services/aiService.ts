@@ -6,7 +6,7 @@ export const getAIResponse = async (userMessage: string, context: string) => {
   const response = await axios.post(
     'https://openrouter.ai/api/v1/chat/completions',
     {
-      model: 'allenai/molmo-2-8b:free', // Anda bisa ganti ke model premium
+      model: 'xiaomi/mimo-v2-flash:free', // Anda bisa ganti ke model premium
       messages: [
         { role: 'system', content: `You are a helpful e-commerce assistant. Use this product data: ${context}` },
         { role: 'user', content: userMessage }
