@@ -1,12 +1,18 @@
 import axios from 'axios';
 
-const OPENROUTER_API_KEY = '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';
+// Memanggil API Key dari environment variable
+const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY;
 
 export const getAIResponse = async (userMessage: string, context: string) => {
+  // Tambahkan pengecekan agar tidak error jika key tidak ditemukan
+  if (!OPENROUTER_API_KEY) {
+    throw new Error('API Key tidak ditemukan di environment variable');
+  }
+
   const response = await axios.post(
     'https://openrouter.ai/api/v1/chat/completions',
     {
-      model: 'xiaomi/mimo-v2-flash:free', // Anda bisa ganti ke model premium
+      model: 'xiaomi/mimo-v2-flash:free',
       messages: [
         { role: 'system', content: `You are a helpful e-commerce assistant. Use this product data: ${context}` },
         { role: 'user', content: userMessage }
